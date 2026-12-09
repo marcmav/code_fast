@@ -1,0 +1,9 @@
+backend:
+i need to get the history of each costumers data usage (of each month so i can know in what 
+season he uses the most) of all time
+
+ill use this data to predict how much of data he will need on the next month or year and ill 
+recommend a plan
+
+
+i used ollama instead of other ai because ollmans can run locally

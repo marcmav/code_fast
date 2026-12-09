@@ -1,0 +1,4 @@
+src/.venv
+src/.env
+src/.mypy_cache
+src/**/__pycache__

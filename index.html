@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan Advisor · Web Desktop</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra Lateral Desktop -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-badge">↗</div>
+          <div>
+            <span class="brand-name">Plan Advisor</span>
+            <span class="brand-sub">MESA B · DESKTOP</span>
+          </div>
+        </div>
+
+        <nav class="nav-steps" aria-label="Etapas do simulador">
+          <button class="nav-item" data-step="0" onclick="goTo(0)">
+            <span class="nav-num">00</span>
+            <span class="nav-label">Visão Geral</span>
+          </button>
+          <button class="nav-item" data-step="1" onclick="goTo(1)">
+            <span class="nav-num">01</span>
+            <span class="nav-label">O teu perfil</span>
+          </button>
+          <button class="nav-item" data-step="2" onclick="goTo(2)">
+            <span class="nav-num">02</span>
+            <span class="nav-label">Análise de consumo</span>
+          </button>
+          <button class="nav-item" data-step="3" onclick="goTo(3)">
+            <span class="nav-num">03</span>
+            <span class="nav-label">Recomendação</span>
+          </button>
+          <button class="nav-item" data-step="4" onclick="goTo(4)">
+            <span class="nav-num">04</span>
+            <span class="nav-label">Comparação & Adesão</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="demo-box">
+          <p class="demo-title">DEMONSTRAÇÃO / DADOS FICTÍCIOS</p>
+          <p class="demo-text">Simulação em tempo real baseada no perfil selecionado.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área Principal Desktop -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="backBtn" class="btn-back" onclick="prevStep()">← Voltar</button>
+          <span id="topbarBreadcrumb" class="breadcrumb">RECOMENDAÇÃO DE PLANOS MÓVEIS</span>
+        </div>
+        <div class="topbar-right">
+          <span id="stageBadge" class="badge-pill">INÍCIO</span>
+        </div>
+      </header>
+
+      <main id="appContent" class="workspace fade-in">
+        <!-- Renderizado dinamicamente via js/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Popup / Modal de Adesão Simulada -->
+  <div id="popupOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleOverlayClick(event)">
+    <div class="modal-card fade-in">
+      <p class="modal-kicker">DEMONSTRAÇÃO</p>
+      <h2 id="modalTitle" class="modal-title">Adesão simulada</h2>
+      <p id="modalDesc" class="modal-desc">
+        Selecionaste o Flex 20 por 5.900 Kz/mês. Nenhum plano real foi ativado.
+      </p>
+      <button class="btn-primary modal-btn" onclick="closePopup()">
+        <span>Voltar à comparação</span>
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
